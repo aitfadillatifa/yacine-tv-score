@@ -1,4 +1,4 @@
-/* Yacine TV Score — Interactive Showcase & Compliance Client Logic */
+/* Yacine TV Score Interactive Showcase & Compliance Client Logic */
 (function () {
   "use strict";
 
@@ -14,7 +14,7 @@
     });
   }
 
-  // 2. Scroll reveal across sections (> 8 revealed blocks)
+  // 2. Scroll reveal across sections
   var revealNodes = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
   if ("IntersectionObserver" in window && revealNodes.length) {
     var observer = new IntersectionObserver(
@@ -40,45 +40,45 @@
   // 3. Interactive Hero Live Matchday Widget ([data-ui="hero-scoreboard"])
   var heroMatches = [
     {
-      id: "wydad-raja",
-      league: "Botola Pro",
-      home: "Wydad AC",
-      away: "Raja CA",
+      id: "atlas-casablanca",
+      league: "North League",
+      home: "Atlas United",
+      away: "Casablanca SC",
       score: "2 : 1",
       minute: "74' LIVE",
       xgHome: "1.88",
       xgAway: "0.94",
       shots: "13 / 7",
       possession: "54% / 46%",
-      channel: "Arryadia SNRT",
+      standing: "1st vs 2nd (+3 pts)",
       formation: "4-2-3-1 vs 4-3-3"
     },
     {
-      id: "madrid-barca",
-      league: "LaLiga EA Sports",
-      home: "Real Madrid",
-      away: "FC Barcelona",
+      id: "madrid-catalonia",
+      league: "Iberian Division",
+      home: "Madrid White",
+      away: "Catalonia FC",
       score: "3 : 2",
       minute: "81' LIVE",
       xgHome: "2.31",
       xgAway: "1.79",
       shots: "16 / 12",
       possession: "48% / 52%",
-      channel: "beIN SPORTS 1",
+      standing: "Top Table Match",
       formation: "4-3-1-2 vs 4-3-3"
     },
     {
-      id: "arsenal-city",
-      league: "Premier League",
-      home: "Arsenal",
-      away: "Man City",
+      id: "north-manchester",
+      league: "Premier Division",
+      home: "North London",
+      away: "Manchester Sky",
       score: "1 : 1",
       minute: "62' LIVE",
       xgHome: "1.42",
       xgAway: "1.26",
       shots: "10 / 9",
       possession: "51% / 49%",
-      channel: "SSC / NBC Sports",
+      standing: "Round 24 Standings",
       formation: "4-3-3 vs 4-2-3-1"
     }
   ];
@@ -123,13 +123,13 @@
       c3Label.textContent = "Scoreline";
       c3Val.textContent = match.score;
     } else {
-      titleEl.textContent = "Official Broadcast Rights Directory";
-      c1Label.textContent = "Licensed Network";
-      c1Val.textContent = match.channel;
-      c2Label.textContent = "Stream Policy";
-      c2Val.textContent = "External Official App";
-      c3Label.textContent = "Rights Status";
-      c3Val.textContent = "Verified Partner Link";
+      titleEl.textContent = "Table Context (" + match.league + ")";
+      c1Label.textContent = "Division Tier";
+      c1Val.textContent = match.league;
+      c2Label.textContent = "Table Split";
+      c2Val.textContent = match.standing;
+      c3Label.textContent = "Data Scope";
+      c3Val.textContent = "Scores & Stats Only";
     }
   }
 
@@ -175,17 +175,17 @@
     });
   }
 
-  // 5. Poisson Prediction Simulator
+  // 5. Poisson Prediction Simulator (Generic Matchup Presets)
   var fixtures = {
     "derby": {
-      label: "Wydad AC vs Raja CA",
+      label: "Atlas United vs Casablanca SC",
       homeLambda: 1.72,
       awayLambda: 1.08,
       homePct: 52,
       drawPct: 27,
       awayPct: 21,
-      homeName: "Wydad AC",
-      awayName: "Raja CA",
+      homeName: "Atlas United",
+      awayName: "Casablanca SC",
       scores: [
         { score: "1 : 0", prob: "13.1%" },
         { score: "2 : 1", prob: "11.4%" },
@@ -193,44 +193,44 @@
       ]
     },
     "clasico": {
-      label: "Real Madrid vs FC Barcelona",
+      label: "Madrid White vs Catalonia FC",
       homeLambda: 1.94,
       awayLambda: 1.46,
       homePct: 47,
       drawPct: 24,
       awayPct: 29,
-      homeName: "Real Madrid",
-      awayName: "FC Barcelona",
+      homeName: "Madrid White",
+      awayName: "Catalonia FC",
       scores: [
         { score: "2 : 1", prob: "10.2%" },
         { score: "2 : 2", prob: "8.9%" },
         { score: "1 : 1", prob: "8.4%" }
       ]
     },
-    "ucl": {
-      label: "PSG vs Bayern Munich",
+    "continental": {
+      label: "Paris Athletic vs Munich Red",
       homeLambda: 1.61,
       awayLambda: 1.54,
       homePct: 39,
       drawPct: 26,
       awayPct: 35,
-      homeName: "PSG",
-      awayName: "Bayern Munich",
+      homeName: "Paris Athletic",
+      awayName: "Munich Red",
       scores: [
         { score: "1 : 1", prob: "11.2%" },
         { score: "2 : 1", prob: "9.4%" },
         { score: "1 : 2", prob: "8.9%" }
       ]
     },
-    "afcon": {
-      label: "Morocco vs Egypt",
+    "national": {
+      label: "Morocco XI vs Egypt XI",
       homeLambda: 1.85,
       awayLambda: 0.88,
       homePct: 58,
       drawPct: 25,
       awayPct: 17,
-      homeName: "Morocco",
-      awayName: "Egypt",
+      homeName: "Morocco XI",
+      awayName: "Egypt XI",
       scores: [
         { score: "1 : 0", prob: "14.6%" },
         { score: "2 : 0", prob: "13.5%" },
@@ -290,16 +290,16 @@
     renderFixture("derby");
   }
 
-  // 6. Official Broadcaster Region Filter
+  // 6. Competitions & Standings Region Filter
   var regionBtns = document.querySelectorAll("[data-region-filter]");
-  var channelRows = document.querySelectorAll("[data-region]");
+  var competitionRows = document.querySelectorAll("[data-region]");
   regionBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
       var region = btn.getAttribute("data-region-filter") || "all";
       regionBtns.forEach(function (b) {
         b.classList.toggle("is-active", b === btn);
       });
-      channelRows.forEach(function (row) {
+      competitionRows.forEach(function (row) {
         var rowRegion = row.getAttribute("data-region");
         row.style.display = region === "all" || rowRegion === region ? "flex" : "none";
       });
